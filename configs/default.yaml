@@ -1,0 +1,37 @@
+
+project:
+  name: rumor_minimization_ieed
+  seed: 42
+
+graph:
+  directed: false
+  weighted: true
+  source_column: source
+  target_column: target
+  weight_column: weight
+
+diffusion:
+  model: IC
+  repetitions: 100
+  quick_repetitions: 5
+
+ieed:
+  edge_budget_fraction: 0.10
+  epsilon: 1.0e-12
+
+experiments:
+  source_fraction: 0.01
+  source_fraction_alternative: 0.05
+  minimum_block_fraction: 0.01
+  maximum_block_fraction: 0.20
+  block_fraction_step: 0.01
+  source_repetitions: 20
+
+datasets:
+  urv:
+    weight_min: 0.0
+    weight_max: 1.0
+
+  pgp:
+    weight_min: 0.0
+    weight_max: 0.1
