@@ -14,6 +14,8 @@ diffusion:
   model: IC
   repetitions: 100
   quick_repetitions: 5
+  bpm_samples: 10000
+  quick_bpm_samples: 100
 
 ieed:
   edge_budget_fraction: 0.10

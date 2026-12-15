@@ -94,13 +94,22 @@ def calculate_feature_matrix(
     for node_u, node_v in edges:
 
         # Calculate endpoint influence and blocking efficiency.
+
+        # Paper's feature order:
+        # 1. Edge blocking efficiency
+        # 2. Influence of right endpoint (v)
+        # 3. Influence of left endpoint (u)
+
+        efficiency = calculate_edge_blocking_efficiency(
+            graph, node_u, node_v
+        )
+
         features.append([
-            influence[node_u],
+            efficiency,
             influence[node_v],
-            calculate_edge_blocking_efficiency(
-                graph, node_u, node_v
-            )
+            influence[node_u]
         ])
+
 
     return edges, np.array(features, dtype=float)
 

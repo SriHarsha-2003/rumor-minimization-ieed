@@ -1,5 +1,6 @@
 
-# Python cache
+# Pytest cache
+.pytest_cache/
 __pycache__/
 *.py[cod]
 *.pyd
